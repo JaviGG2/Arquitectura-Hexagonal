@@ -1,4 +1,4 @@
-import { server } from "./container";
+import { mongoDB, server } from "./container";
 import { FactoryRoute } from "./factory-route";
 import { AppServer } from "./server";
 import { UserRoute } from "./user/infrastructure/adapters/input/routes/user.route";
@@ -9,7 +9,10 @@ import { UserRoute } from "./user/infrastructure/adapters/input/routes/user.rout
 
 
 async function bootstrap() {
+    //* Start mongodb
+    await mongoDB.connect();
 
+    //* Start server
     server.start();
 
 }

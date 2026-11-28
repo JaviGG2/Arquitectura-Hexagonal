@@ -1,3 +1,4 @@
+import { MongoDB } from "./common/databases/mongodb/mongo-config";
 import { FactoryRoute } from "./factory-route";
 import { AppServer } from "./server";
 import { CreateUserUseCase } from "./user/application/uses-cases/create-user.use-case";
@@ -9,16 +10,18 @@ import { UpdateUserUseCase } from "./user/application/uses-cases/update-user.use
 import { UserController } from "./user/infrastructure/adapters/input/controllers/user.controller";
 import { UserRoute } from "./user/infrastructure/adapters/input/routes/user.route";
 import { InMemoryUserRepository } from "./user/infrastructure/adapters/output/persistence/in-memory/in-memory-user.repository";
+import { MongoUserRepository } from "./user/infrastructure/adapters/output/persistence/mongo/mongo-user.repository";
 
 const inMemoryUserRepository = new InMemoryUserRepository()
+const mongoUserRepository = new MongoUserRepository()
 
 //* Use Case (User)
-const createUserUseCase = new CreateUserUseCase(inMemoryUserRepository);
-const updateUserUseCase = new UpdateUserUseCase(inMemoryUserRepository);
-const deleteUserUseCase = new DeleteUserUseCase(inMemoryUserRepository);
-const findOneUserByIdUseCase = new FinOneUserByIdUseCase(inMemoryUserRepository);
-const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(inMemoryUserRepository);
-const findAllUsersUseCase = new FindAllUsersUseCase(inMemoryUserRepository);
+const createUserUseCase = new CreateUserUseCase(mongoUserRepository);
+const updateUserUseCase = new UpdateUserUseCase(mongoUserRepository);
+const deleteUserUseCase = new DeleteUserUseCase(mongoUserRepository);
+const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
+const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserRepository);
+const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 
 const userController = new UserController(
     createUserUseCase,
@@ -32,6 +35,12 @@ const userController = new UserController(
 const userRoute = new UserRoute(userController);
 
 const factory = new FactoryRoute(userRoute);
+
+export const mongoDB = new MongoDB({
+    uri: "mongodb://root:example@localhost:27017/",
+    dbName: "hexagono"
+});
+
 
 export const server = new AppServer({ port: 3000, router: factory.router });
 
