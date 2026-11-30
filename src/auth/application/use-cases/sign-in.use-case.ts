@@ -3,6 +3,7 @@ import { AuthUser } from "./../dtos/responses/auth-user.response";
 import { UserRepositoryPort } from '../../../user/domain/ports/output/user-repository.port';
 import { UserEmail } from "../../../user/domain/value-objects/user-email";
 import { ManagerError } from "../../../common/errors/manager.error";
+import { JwtConfig } from "../../../common/config/jwt.config";
 
 interface UseCase {
     execute( signInRequest: SignInRequest ): Promise<AuthUser>
@@ -21,7 +22,8 @@ export class SignInUseCase implements UseCase {
         //* Validar contraseña
         if( user.password.value !== password ) throw ManagerError.badRequest("Credenciales no validas");
 
-        const token = "token-generado";
+        const token = await JwtConfig.sign({ email: user.email.value });
+        if(token === null) throw ManagerError.internalServerError("Error Inesperado, revise los logs");
 
         return {
             user: user.mapToPrimitive(),
