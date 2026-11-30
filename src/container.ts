@@ -1,3 +1,7 @@
+import { SignInUseCase } from "./auth/application/use-cases/sign-in.use-case";
+import { SignUpUseCase } from "./auth/application/use-cases/sign-up.use-case";
+import { AuthController } from "./auth/infrastructure/adapters/input/controllers/auth.controller";
+import { AuthRoute } from "./auth/infrastructure/adapters/input/routes/auth.route";
 import { MongoDB } from "./common/databases/mongodb/mongo-config";
 import { FactoryRoute } from "./factory-route";
 import { AppServer } from "./server";
@@ -23,6 +27,12 @@ const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
 const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserRepository);
 const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 
+//* Use Case (Auth)
+const signInUseCase = new SignInUseCase(mongoUserRepository)
+const signUpUseCase = new SignUpUseCase(mongoUserRepository)
+
+
+//* Controllers (User)
 const userController = new UserController(
     createUserUseCase,
     updateUserUseCase,
@@ -31,10 +41,19 @@ const userController = new UserController(
     findOneUserByEmailUseCase,
     findAllUsersUseCase,
 )
+//* Controllers (Auth)
+const authController = new AuthController(
+    signInUseCase,
+    signUpUseCase
+)
 
+//* Routes (User)
 const userRoute = new UserRoute(userController);
 
-const factory = new FactoryRoute(userRoute);
+//* Routes (Auth)
+const authRoute = new AuthRoute(authController);
+
+const factory = new FactoryRoute(userRoute, authRoute);
 
 export const mongoDB = new MongoDB({
     uri: "mongodb://root:example@localhost:27017/",

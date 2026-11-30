@@ -10,6 +10,11 @@ export class Handler {
             return;
         }
 
+        if( error instanceof Error ){
+            res.json({ message: error.message, code: 500, status: "INTERNAL_SERVER_ERROR" });
+            return;
+        }
+
         res.json({ message: "Interval Server Error", code: 500, status: "INTERNAL_SERVER_ERROR" });
         return;
     }

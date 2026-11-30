@@ -43,7 +43,15 @@ export class MongoUserRepository implements UserRepositoryPort {
         }
     }
     async findOneByEmail(userEmail: UserEmail): Promise<User | null> {
-        throw new Error("Method not implemented.");
+        try {
+            const user = await UserModel.findOne({email: userEmail.value});
+            
+            if( !user ) return null;
+
+            return UserMapper.toDomain(user);
+        } catch (error) {
+            throw error;
+        }
     }
     async findAll(paginationDto: PaginationDto): Promise<User[] | null> {
         const users = await UserModel.find();
