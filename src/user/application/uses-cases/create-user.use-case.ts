@@ -1,3 +1,4 @@
+import { BcryptConfig } from "../../../common/config/bcrypt.config";
 import { CreateUserCommand } from "../../domain/commands/create-user.command";
 import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
 import { UserCreatedAt } from "../../domain/value-objects/user-created-at";
@@ -14,16 +15,19 @@ interface UseCase {
 export class CreateUserUseCase implements UseCase {
     
     constructor(
-        private readonly userRepositoryPort: UserRepositoryPort
+        private readonly userRepositoryPort: UserRepositoryPort,
+        private readonly bcryptConfig: BcryptConfig,
     ){}
 
     async execute(createUserRequest: CreateUserRequest): Promise<void> {
         const { username, email, password, createdAt } = createUserRequest;
         
+        const passwordHash = await this.bcryptConfig.hash(password);
+
         const command = new CreateUserCommand(
             new UserName(username),
             new UserEmail(email),
-            new UserPassword(password),
+            new UserPassword(passwordHash),
             new UserCreatedAt(createdAt)
         );
         

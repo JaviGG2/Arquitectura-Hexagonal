@@ -2,6 +2,7 @@ import { SignInUseCase } from "./auth/application/use-cases/sign-in.use-case";
 import { SignUpUseCase } from "./auth/application/use-cases/sign-up.use-case";
 import { AuthController } from "./auth/infrastructure/adapters/input/controllers/auth.controller";
 import { AuthRoute } from "./auth/infrastructure/adapters/input/routes/auth.route";
+import { BcryptConfig } from "./common/config/bcrypt.config";
 import { MongoDB } from "./common/databases/mongodb/mongo-config";
 import { FactoryRoute } from "./factory-route";
 import { AppServer } from "./server";
@@ -19,8 +20,10 @@ import { MongoUserRepository } from "./user/infrastructure/adapters/output/persi
 const inMemoryUserRepository = new InMemoryUserRepository()
 const mongoUserRepository = new MongoUserRepository()
 
+const bcryptConfig = new BcryptConfig();
+
 //* Use Case (User)
-const createUserUseCase = new CreateUserUseCase(mongoUserRepository);
+const createUserUseCase = new CreateUserUseCase(mongoUserRepository, bcryptConfig);
 const updateUserUseCase = new UpdateUserUseCase(mongoUserRepository);
 const deleteUserUseCase = new DeleteUserUseCase(mongoUserRepository);
 const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
@@ -28,8 +31,8 @@ const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserReposit
 const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 
 //* Use Case (Auth)
-const signInUseCase = new SignInUseCase(mongoUserRepository)
-const signUpUseCase = new SignUpUseCase(mongoUserRepository)
+const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptConfig)
+const signUpUseCase = new SignUpUseCase(mongoUserRepository, bcryptConfig)
 
 
 //* Controllers (User)
