@@ -2,8 +2,9 @@ import { SignInUseCase } from "./auth/application/use-cases/sign-in.use-case";
 import { SignUpUseCase } from "./auth/application/use-cases/sign-up.use-case";
 import { AuthController } from "./auth/infrastructure/adapters/input/controllers/auth.controller";
 import { AuthRoute } from "./auth/infrastructure/adapters/input/routes/auth.route";
-import { BcryptConfig } from "./common/config/bcrypt.config";
 import { MongoDB } from "./common/databases/mongodb/mongo-config";
+import { BcryptPasswordHasherAdapter } from "./common/infrastructure/adapters/output/security/bcrypt-password-hasher.adapter";
+import { JwtGenerateAdapter } from "./common/infrastructure/adapters/output/security/jwt-generate.adapter";
 import { FactoryRoute } from "./factory-route";
 import { AppServer } from "./server";
 import { CreateUserUseCase } from "./user/application/uses-cases/create-user.use-case";
@@ -20,10 +21,11 @@ import { MongoUserRepository } from "./user/infrastructure/adapters/output/persi
 const inMemoryUserRepository = new InMemoryUserRepository()
 const mongoUserRepository = new MongoUserRepository()
 
-const bcryptConfig = new BcryptConfig();
+const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter();
+const jwtGenerateAdapter = new JwtGenerateAdapter();
 
 //* Use Case (User)
-const createUserUseCase = new CreateUserUseCase(mongoUserRepository, bcryptConfig);
+const createUserUseCase = new CreateUserUseCase(mongoUserRepository, bcryptPasswordHasherAdapter);
 const updateUserUseCase = new UpdateUserUseCase(mongoUserRepository);
 const deleteUserUseCase = new DeleteUserUseCase(mongoUserRepository);
 const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
@@ -31,8 +33,8 @@ const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserReposit
 const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 
 //* Use Case (Auth)
-const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptConfig)
-const signUpUseCase = new SignUpUseCase(mongoUserRepository, bcryptConfig)
+const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptPasswordHasherAdapter, jwtGenerateAdapter)
+const signUpUseCase = new SignUpUseCase(mongoUserRepository, bcryptPasswordHasherAdapter)
 
 
 //* Controllers (User)

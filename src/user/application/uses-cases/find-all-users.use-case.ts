@@ -19,6 +19,9 @@ export class FindAllUsersUseCase implements UseCase {
 
         if (!users) throw ManagerError.notFound("Usuarios no existe");
 
-        return users.map((user) => user.mapToPrimitive());
+        return users.map((user) => {
+            const {password, ...data} = user.mapToPrimitive()
+            return data
+        });
     }
 }

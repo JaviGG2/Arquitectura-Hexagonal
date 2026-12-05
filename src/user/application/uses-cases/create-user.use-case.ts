@@ -1,4 +1,4 @@
-import { BcryptConfig } from "../../../common/config/bcrypt.config";
+import { PasswordHasherPort } from "../../../common/domain/ports/output/password-hasher.port";
 import { CreateUserCommand } from "../../domain/commands/create-user.command";
 import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
 import { UserCreatedAt } from "../../domain/value-objects/user-created-at";
@@ -16,13 +16,13 @@ export class CreateUserUseCase implements UseCase {
     
     constructor(
         private readonly userRepositoryPort: UserRepositoryPort,
-        private readonly bcryptConfig: BcryptConfig,
+        private readonly passwordHasherPort: PasswordHasherPort,
     ){}
 
     async execute(createUserRequest: CreateUserRequest): Promise<void> {
         const { username, email, password, createdAt } = createUserRequest;
         
-        const passwordHash = await this.bcryptConfig.hash(password);
+        const passwordHash = await this.passwordHasherPort.hash(password);
 
         const command = new CreateUserCommand(
             new UserName(username),

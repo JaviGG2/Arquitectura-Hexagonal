@@ -3,8 +3,8 @@ import { AuthUser } from "./../dtos/responses/auth-user.response";
 import { UserRepositoryPort } from '../../../user/domain/ports/output/user-repository.port';
 import { UserEmail } from "../../../user/domain/value-objects/user-email";
 import { ManagerError } from "../../../common/errors/manager.error";
-import { JwtConfig } from "../../../common/config/jwt.config";
-import { BcryptConfig } from "../../../common/config/bcrypt.config";
+import { JwtGeneratePort } from "../../../common/domain/ports/output/jwt-generate.port";
+import { PasswordHasherPort } from "../../../common/domain/ports/output/password-hasher.port";
 
 interface UseCase {
     execute( signInRequest: SignInRequest ): Promise<AuthUser>
@@ -14,7 +14,8 @@ interface UseCase {
 export class SignInUseCase implements UseCase {
     constructor(
         private readonly userRepositoryPort: UserRepositoryPort,
-        private readonly bcryptConfig: BcryptConfig,
+        private readonly passwordHasherPort: PasswordHasherPort,
+        private readonly jwtGeneratePort: JwtGeneratePort,
     ){}
     
     async execute(signInRequest: SignInRequest): Promise<AuthUser> {
@@ -25,15 +26,17 @@ export class SignInUseCase implements UseCase {
 
         //* Validar contraseña
 
-        const isMatch = await this.bcryptConfig.compare(password,  user.password.value);
+        const isMatch = await this.passwordHasherPort.compare(password,  user.password.value);
 
         if( !isMatch ) throw ManagerError.badRequest("Credenciales no validas");
 
-        const token = await JwtConfig.sign({ email: user.email.value });
+        const token = await this.jwtGeneratePort.sign({ email: user.email.value });
         if(token === null) throw ManagerError.internalServerError("Error Inesperado, revise los logs");
 
+        const { password: passwordHash, ...data } = user.mapToPrimitive();
+
         return {
-            user: user.mapToPrimitive(),
+            user: data,
             token
         }
     }
