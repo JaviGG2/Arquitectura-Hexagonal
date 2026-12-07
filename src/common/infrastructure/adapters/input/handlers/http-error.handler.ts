@@ -1,0 +1,21 @@
+import { Response } from "express";
+import { ManagerError } from "../../../../domain/errors/manager.error";
+
+export class HttpErrorHandler {
+
+    public error(error: unknown, res: Response){
+
+        if( error instanceof ManagerError ){
+            res.json({ message: error.message, code: error.code, status: error.status });
+            return;
+        }
+
+        if( error instanceof Error ){
+            res.json({ message: error.message, code: 500, status: "INTERNAL_SERVER_ERROR" });
+            return;
+        }
+
+        res.json({ message: "Interval Server Error", code: 500, status: "INTERNAL_SERVER_ERROR" });
+        return;
+    }
+}

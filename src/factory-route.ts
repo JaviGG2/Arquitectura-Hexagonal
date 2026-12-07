@@ -1,6 +1,6 @@
 import { Router } from "express"
-import { UserRoute } from "./user/infrastructure/adapters/input/routes/user.route";
-import { AuthRoute } from "./auth/infrastructure/adapters/input/routes/auth.route";
+import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user.route";
+import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 
 export class FactoryRoute {
     constructor(
