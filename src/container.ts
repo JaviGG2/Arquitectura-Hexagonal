@@ -18,6 +18,7 @@ import { UserController } from "./core/user/infrastructure/adapters/input/contro
 import { AuthController } from "./core/auth/infrastructure/adapters/input/controllers/auth.controller";
 import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user.route";
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
+import { envConfig } from "./common/infrastructure/config/env.config";
 
 
 const httpErrorHandler = new HttpErrorHandler();
@@ -25,8 +26,8 @@ const httpErrorHandler = new HttpErrorHandler();
 const inMemoryUserRepository = new InMemoryUserRepository()
 const mongoUserRepository = new MongoUserRepository()
 
-const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter();
-const jwtGenerateAdapter = new JwtGenerateAdapter();
+const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(envConfig.saltRound);
+const jwtGenerateAdapter = new JwtGenerateAdapter(envConfig.jwtSecret);
 
 //* Use Case (User)
 const createUserUseCase = new CreateUserUseCase(mongoUserRepository, bcryptPasswordHasherAdapter);
@@ -67,12 +68,12 @@ const authRoute = new AuthRoute(authController);
 const factory = new FactoryRoute(userRoute, authRoute);
 
 export const mongoConfig = new MongoConfig({
-    uri: "mongodb://root:example@localhost:27017/",
-    dbName: "hexagono"
+    uri: envConfig.mongoUri,
+    dbName: envConfig.mongoDbName
 });
 
 
-export const server = new AppServer({ port: 3000, router: factory.router });
+export const server = new AppServer({ port: envConfig.port, router: factory.router });
 
 
 

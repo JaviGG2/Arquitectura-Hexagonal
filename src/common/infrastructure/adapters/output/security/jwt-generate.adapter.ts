@@ -1,14 +1,13 @@
 import { JwtGeneratePort } from "../../../../domain/ports/output/jwt-generate.port";
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
 
-const JWT_SECRET = "jwt-secret";
-
-
 export class JwtGenerateAdapter implements JwtGeneratePort {
+constructor(private readonly jwtSecret: string){}
+
     sign(payload: object, expiresIn?: string | number | undefined): Promise<string | null> {
         return new Promise((resolve) => {
             const options: SignOptions = expiresIn !== undefined ? { expiresIn: expiresIn as NonNullable<SignOptions["expiresIn"]> } : {}
-            jwt.sign(payload, JWT_SECRET, options, (err, token) => {
+            jwt.sign(payload, this.jwtSecret, options, (err, token) => {
                 if (err) return resolve(null);
 
                 return resolve(token as string);
@@ -17,7 +16,7 @@ export class JwtGenerateAdapter implements JwtGeneratePort {
     }
     verify<T extends object = JwtPayload>(token: string): Promise<T | null> {
         return new Promise((resolve) => {
-            jwt.verify(token, JWT_SECRET, (err, decoded) => {
+            jwt.verify(token, this.jwtSecret, (err, decoded) => {
                 if (err) return resolve(null);
 
                 return resolve(decoded as T);
