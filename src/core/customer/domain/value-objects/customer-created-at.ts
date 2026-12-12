@@ -1,6 +1,6 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 
-export class UserCreatedAt {
+export class CustomerCreatedAt {
     public value: Date;
 
     constructor(

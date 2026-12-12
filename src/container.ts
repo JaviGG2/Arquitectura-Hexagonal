@@ -25,6 +25,15 @@ import { UpdateSupplierUseCase } from "./core/supplier/application/uses-cases/up
 import { SupplierController } from "./core/supplier/infrastructure/adapters/input/controllers/supplier.controller";
 import { SupplierRoute } from "./core/supplier/infrastructure/adapters/input/routes/supplier.route";
 import { MongoSupplierRepository } from "./core/supplier/infrastructure/adapters/output/persistence/mongo/mongo-supplier.repository";
+import { CreateCustomerUseCase } from "./core/customer/application/uses-cases/create-customer.use-case";
+import { DeleteCustomerUseCase } from "./core/customer/application/uses-cases/delete-customer.use-case";
+import { FindAllCustomersUseCase } from "./core/customer/application/uses-cases/find-all-customers.use-case";
+import { FindOneCustomerByIdUseCase } from "./core/customer/application/uses-cases/find-one-customer-by-id.use-case";
+import { FindOneCustomerByEmailUseCase } from "./core/customer/application/uses-cases/find-one-customer-by-email.use-case";
+import { UpdateCustomerUseCase } from "./core/customer/application/uses-cases/update-customer.use-case";
+import { CustomerController } from "./core/customer/infrastructure/adapters/input/controllers/customer.controller";
+import { CustomerRoute } from "./core/customer/infrastructure/adapters/input/routes/user.route";
+import { MongoCustomerRepository } from "./core/customer/infrastructure/adapters/output/persistence/mongo/mongo-customer.repository";
 import { CreateUserUseCase } from "./core/user/application/uses-cases/create-user.use-case";
 import { DeleteUserUseCase } from "./core/user/application/uses-cases/delete-user.use-case";
 import { FindAllUsersUseCase } from "./core/user/application/uses-cases/find-all-users.use-case";
@@ -45,7 +54,12 @@ const mongoUserRepository = new MongoUserRepository();
 
 // employee
 const inMemoryEmployeeRepository = new InMemoryEmployeeRepository();
+
+//supplier
 const mongoSupplierRepository = new MongoSupplierRepository();
+
+//customer
+const mongoCustomerRepository = new MongoCustomerRepository();
 
 const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(
   envConfig.saltRound,
@@ -116,6 +130,26 @@ const findAllSupplierUseCase = new FindAllSupplierUseCase(
   mongoSupplierRepository,
 );
 
+//* Use Case (Customer)
+const createCustomerUseCase = new CreateCustomerUseCase(
+  mongoCustomerRepository,
+);
+const updateCustomerUseCase = new UpdateCustomerUseCase(
+  mongoCustomerRepository,
+);
+const deleteCustomerUseCase = new DeleteCustomerUseCase(
+  mongoCustomerRepository,
+);
+const findOneCustomerByIdUseCase = new FindOneCustomerByIdUseCase(
+  mongoCustomerRepository,
+);
+const findOneCustomerByEmailUseCase = new FindOneCustomerByEmailUseCase(
+  mongoCustomerRepository,
+);
+const findAllCustomersUseCase = new FindAllCustomersUseCase(
+  mongoCustomerRepository,
+);
+
 //* Controllers (User)
 const userController = new UserController(
   createUserUseCase,
@@ -153,6 +187,17 @@ const supplierController = new SupplierController(
   httpErrorHandler,
 );
 
+//* Controllers (Customer)
+const customerController = new CustomerController(
+  createCustomerUseCase,
+  updateCustomerUseCase,
+  deleteCustomerUseCase,
+  findOneCustomerByIdUseCase,
+  findOneCustomerByEmailUseCase,
+  findAllCustomersUseCase,
+  httpErrorHandler,
+);
+
 //* Routes (User)
 const userRoute = new UserRoute(userController);
 
@@ -165,11 +210,15 @@ const employeeRoute = new EmployeeRoute(employeeController);
 //* Routes (Supplier)
 const supplierRoute = new SupplierRoute(supplierController);
 
+//* Routes (Customer)
+const customerRoute = new CustomerRoute(customerController);
+
 const factory = new FactoryRoute(
   userRoute,
   authRoute,
   employeeRoute,
   supplierRoute,
+  customerRoute,
 );
 
 export const mongoConfig = new MongoConfig({

@@ -1,20 +1,20 @@
 import { Router } from "express"
-import { UserController } from "../controllers/user.controller";
+import { CustomerController } from "../controllers/customer.controller";
 
-export class UserRoute {
+export class CustomerRoute {
     constructor(
-        private readonly userController: UserController
+        private readonly customerController: CustomerController
     ) { }
 
     get router() {
         const router = Router();
 
-        router.post("/", this.userController.create);
-        router.put("/", this.userController.update);
-        router.delete("/:id", this.userController.delete);
-        router.get("/:id", this.userController.findOneById);
-        router.get("/:email", this.userController.findOneByEmail);
-        router.get("/", this.userController.findAllUsers);
+        router.post("/", this.customerController.create);
+        router.put("/", this.customerController.update);
+        router.delete("/:id", this.customerController.delete);
+        router.get("/:id", this.customerController.findOneById);
+        router.get("/:email", this.customerController.findOneByEmail);
+        router.get("/", this.customerController.findAllCustomers);
 
         return router;
     }

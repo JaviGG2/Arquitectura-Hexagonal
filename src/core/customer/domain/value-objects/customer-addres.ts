@@ -1,6 +1,6 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 
-export class UserId {
+export class CustomerAddres {
     public value: string;
 
     constructor(
@@ -11,7 +11,7 @@ export class UserId {
     }
 
     private validate(){
-        if( !this.value ) throw ManagerError.badRequest("Id de usuario es requirido");
-        if( this.value.length<5 ) throw ManagerError.badRequest("Id no valido");
+        if( !this.value ) throw ManagerError.badRequest("la dirección es requerida");
+        if( this.value.length < 6 ) throw ManagerError.badRequest("Direccion no valida");
     }
 }

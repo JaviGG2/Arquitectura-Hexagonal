@@ -1,6 +1,6 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 
-export class UserPassword {
+export class CustomerEmail {
     public value: string;
 
     constructor(
@@ -11,7 +11,7 @@ export class UserPassword {
     }
 
     private validate(){
-        if( !this.value ) throw ManagerError.badRequest("Contraseña es requirida");
-        if( this.value.length < 6 ) throw ManagerError.badRequest("Contraseña es muy corta");
+        if( !this.value ) throw ManagerError.badRequest("Correo es requirido");
+        if( this.value.length < 3 ) throw ManagerError.badRequest("Correo es muy corto");
     }
 }
