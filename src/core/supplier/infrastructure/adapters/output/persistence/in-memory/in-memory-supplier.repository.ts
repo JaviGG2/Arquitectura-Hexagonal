@@ -1,7 +1,7 @@
 import type { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
 import type { CreateSupplierCommand } from "../../../../../domain/commands/create-supplier.command";
 import type { UpdateSupplierCommand } from "../../../../../domain/commands/update-supplier.command";
-import type { SupplierRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
+import type { SupplierRepositoryPort } from "../../../../../domain/ports/output/supplier-repository.port";
 import { Supplier } from "../../../../../domain/value-objects/supplier";
 import { SupplierCreatedAt } from "../../../../../domain/value-objects/supplier-created-at";
 import { SupplierEmail } from "../../../../../domain/value-objects/supplier-email";
@@ -9,7 +9,7 @@ import { SupplierId } from "../../../../../domain/value-objects/supplier-id";
 import { SupplierName } from "../../../../../domain/value-objects/supplier-name";
 import { SupplierPhone } from "../../../../../domain/value-objects/supplier-phone";
 
-export class InMemoryUserRepository implements SupplierRepositoryPort {
+export class InMemorySupplierRepository implements SupplierRepositoryPort {
   private suppliers: Supplier[] = [
     new Supplier(
       new SupplierId("111111"),

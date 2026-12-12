@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { SupplierController } from "../controllers/user.controller";
+import { SupplierController } from "../controllers/supplier.controller";
 
 export class SupplierRoute {
   constructor(private readonly supplierController: SupplierController) {}

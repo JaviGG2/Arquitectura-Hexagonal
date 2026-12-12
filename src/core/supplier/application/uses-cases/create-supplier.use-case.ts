@@ -1,5 +1,5 @@
 import { CreateSupplierCommand } from "../../domain/commands/create-supplier.command";
-import type { SupplierRepositoryPort } from "../../domain/ports/output/user-repository.port";
+import type { SupplierRepositoryPort } from "../../domain/ports/output/supplier-repository.port";
 import { SupplierCreatedAt } from "../../domain/value-objects/supplier-created-at";
 import { SupplierEmail } from "../../domain/value-objects/supplier-email";
 import { SupplierName } from "../../domain/value-objects/supplier-name";

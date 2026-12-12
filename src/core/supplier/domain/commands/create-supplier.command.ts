@@ -5,7 +5,7 @@ import { SupplierPhone } from "../value-objects/supplier-phone";
 
 export class CreateSupplierCommand {
   constructor(
-    public username: SupplierName,
+    public suppliername: SupplierName,
     public email: SupplierEmail,
     public phone: SupplierPhone,
     public createdAt: SupplierCreatedAt,

@@ -7,10 +7,10 @@ import { SupplierPhone } from "../../../../../domain/value-objects/supplier-phon
 
 export class SupplierMapper {
   static toDomain(data: { [key: string]: any }): Supplier {
-    const { id, _id, suppliername, username, email, phone, createdAt } = data;
+    const { id, _id, suppliername, email, phone, createdAt } = data;
     return new Supplier(
       new SupplierId((id || _id).toString()),
-      new SupplierName(suppliername ?? username),
+      new SupplierName(suppliername),
       new SupplierEmail(email),
       new SupplierPhone(Number(phone)),
       new SupplierCreatedAt(new Date(createdAt)),

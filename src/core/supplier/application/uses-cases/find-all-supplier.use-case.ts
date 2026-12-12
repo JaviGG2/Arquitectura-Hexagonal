@@ -4,7 +4,7 @@ import { ManagerError } from "../../../../common/domain/errors/manager.error";
 import { PaginationLimit } from "../../../../common/domain/value-objects/pagination-limit";
 import { PaginationPage } from "../../../../common/domain/value-objects/pagination-page";
 
-import type { SupplierRepositoryPort } from "../../domain/ports/output/user-repository.port";
+import type { SupplierRepositoryPort } from "../../domain/ports/output/supplier-repository.port";
 import type { SupplierResponse } from "../dtos/responses/supplier.response";
 
 interface UseCase {

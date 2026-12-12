@@ -1,5 +1,5 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
-import type { SupplierRepositoryPort } from "../../domain/ports/output/user-repository.port";
+import type { SupplierRepositoryPort } from "../../domain/ports/output/supplier-repository.port";
 import { SupplierEmail } from "../../domain/value-objects/supplier-email";
 import type { SupplierResponse } from "../dtos/responses/supplier.response";
 
