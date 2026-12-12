@@ -42,6 +42,8 @@ const httpErrorHandler = new HttpErrorHandler();
 
 const inMemoryUserRepository = new InMemoryUserRepository();
 const mongoUserRepository = new MongoUserRepository();
+
+// employee
 const inMemoryEmployeeRepository = new InMemoryEmployeeRepository();
 const mongoSupplierRepository = new MongoSupplierRepository();
 
