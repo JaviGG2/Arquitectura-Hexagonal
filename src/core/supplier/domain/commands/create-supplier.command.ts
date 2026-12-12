@@ -3,7 +3,7 @@ import { SupplierEmail } from "../value-objects/supplier-email";
 import { SupplierName } from "../value-objects/supplier-name";
 import { SupplierPhone } from "../value-objects/supplier-phone";
 
-export class CreateUserCommand {
+export class CreateSupplierCommand {
   constructor(
     public username: SupplierName,
     public email: SupplierEmail,

@@ -19,8 +19,8 @@ export class FindOneUserByEmailUseCase implements UseCase {
 
         if(!user) throw ManagerError.notFound("Usuario no existe");
 
-        const { password: passwordHash, ...data } = user.mapToPrimitive();
+        const { id, username, email, createdAt } = user.mapToPrimitive();
 
-        return data
+        return { id, username, email, createdAt };
     }
 }

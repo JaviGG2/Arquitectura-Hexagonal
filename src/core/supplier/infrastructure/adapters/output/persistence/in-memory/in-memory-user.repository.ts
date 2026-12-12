@@ -1,82 +1,75 @@
-import { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
-import { CreateUserCommand } from "../../../../../domain/commands/create-supplier.command";
-import { UpdateUserCommand } from "../../../../../domain/commands/update-supplier.command";
-import { UserRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
-import { User } from "../../../../../domain/value-objects/supplier";
-import { UserCreatedAt } from "../../../../../domain/value-objects/supplier-created-at";
-import { UserEmail } from "../../../../../domain/value-objects/supplier-email";
-import { UserId } from "../../../../../domain/value-objects/supplier-id";
-import { UserName } from "../../../../../domain/value-objects/supplier-name";
-import { UserPassword } from "../../../../../domain/value-objects/supplier-phone";
+import type { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
+import type { CreateSupplierCommand } from "../../../../../domain/commands/create-supplier.command";
+import type { UpdateSupplierCommand } from "../../../../../domain/commands/update-supplier.command";
+import type { SupplierRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
+import { Supplier } from "../../../../../domain/value-objects/supplier";
+import { SupplierCreatedAt } from "../../../../../domain/value-objects/supplier-created-at";
+import { SupplierEmail } from "../../../../../domain/value-objects/supplier-email";
+import { SupplierId } from "../../../../../domain/value-objects/supplier-id";
+import { SupplierName } from "../../../../../domain/value-objects/supplier-name";
+import { SupplierPhone } from "../../../../../domain/value-objects/supplier-phone";
 
-export class InMemoryUserRepository implements UserRepositoryPort {
-  private users: User[] = [
-    {
-      id: new UserId("111111".toString()),
-      username: new UserName("ing-reyes"),
-      email: new UserEmail("reyes@google.com"),
-      password: new UserPassword("1234567"),
-      createdAt: new UserCreatedAt(new Date()),
-      mapToPrimitive: function (): {
-        id: string;
-        username: string;
-        email: string;
-        password: string;
-        createdAt: Date;
-      } {
-        return {
-          id: this.id.value,
-          username: this.username.value,
-          email: this.email.value,
-          password: this.password.value,
-          createdAt: this.createdAt.value,
-        };
-      },
-    },
+export class InMemoryUserRepository implements SupplierRepositoryPort {
+  private suppliers: Supplier[] = [
+    new Supplier(
+      new SupplierId("111111"),
+      new SupplierName("proveedor-demo"),
+      new SupplierEmail("proveedor@demo.com"),
+      new SupplierPhone(123456789),
+      new SupplierCreatedAt(new Date()),
+    ),
   ];
 
-  async save(createUserCommand: CreateUserCommand): Promise<void> {
-    const { email, username, password, createdAt } = createUserCommand;
-    const user: User = {
-      id: new UserId((this.users.length + 1).toString()),
-      username: new UserName(username.value),
-      email: new UserEmail(email.value),
-      password: new UserPassword(password.value),
-      createdAt: new UserCreatedAt(createdAt.value),
-      mapToPrimitive: function (): {
-        id: string;
-        username: string;
-        email: string;
-        password: string;
-        createdAt: Date;
-      } {
-        return {
-          id: this.id.value,
-          username: this.username.value,
-          email: this.email.value,
-          password: this.password.value,
-          createdAt: this.createdAt.value,
-        };
-      },
-    };
+  async save(createSupplierCommand: CreateSupplierCommand): Promise<void> {
+    const { email, suppliername, phone, createdAt } = createSupplierCommand;
+    const supplier = new Supplier(
+      new SupplierId((this.suppliers.length + 1).toString()),
+      new SupplierName(suppliername.value),
+      new SupplierEmail(email.value),
+      new SupplierPhone(phone.value),
+      new SupplierCreatedAt(createdAt.value),
+    );
 
-    this.users.push(user);
+    this.suppliers.push(supplier);
   }
-  update(updateUserCommand: UpdateUserCommand): Promise<void> {
-    throw new Error("Method not implemented.");
-  }
-  async delete(userId: UserId): Promise<void> {
-    this.users = this.users.filter((user) => user.id.value !== userId.value);
-  }
-  async findOneById(userId: UserId): Promise<User | null> {
-    return this.users.find((user) => user.id.value === userId.value) ?? null;
-  }
-  async findOneByEmail(userEmail: UserEmail): Promise<User | null> {
-    return (
-      this.users.find((user) => user.email.value === userEmail.value) ?? null
+
+  async update(updateSupplierCommand: UpdateSupplierCommand): Promise<void> {
+    const { id, email, suppliername, phone, createdAt } = updateSupplierCommand;
+    this.suppliers = this.suppliers.map((supplier) =>
+      supplier.id.value === id.value
+        ? new Supplier(
+            new SupplierId(id.value),
+            new SupplierName(suppliername.value),
+            new SupplierEmail(email.value),
+            new SupplierPhone(phone.value),
+            new SupplierCreatedAt(createdAt.value),
+          )
+        : supplier,
     );
   }
-  async findAll(paginationCommand: PaginationCommand): Promise<User[] | null> {
-    return this.users;
+
+  async delete(supplierId: SupplierId): Promise<void> {
+    this.suppliers = this.suppliers.filter(
+      (supplier) => supplier.id.value !== supplierId.value,
+    );
+  }
+
+  async findOneById(supplierId: SupplierId): Promise<Supplier | null> {
+    return (
+      this.suppliers.find((supplier) => supplier.id.value === supplierId.value) ??
+      null
+    );
+  }
+
+  async findOneByEmail(supplierEmail: SupplierEmail): Promise<Supplier | null> {
+    return (
+      this.suppliers.find(
+        (supplier) => supplier.email.value === supplierEmail.value,
+      ) ?? null
+    );
+  }
+
+  async findAll(_paginationCommand: PaginationCommand): Promise<Supplier[] | null> {
+    return this.suppliers;
   }
 }

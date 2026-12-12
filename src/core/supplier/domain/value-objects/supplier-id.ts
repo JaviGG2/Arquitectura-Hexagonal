@@ -9,8 +9,7 @@ export class SupplierId {
   }
 
   private validate() {
-    if (!this.value)
-      throw ManagerError.badRequest("Id de usuario es requirido");
+    if (!this.value) throw ManagerError.badRequest("Id provedor  es requirido");
     if (this.value.length < 5) throw ManagerError.badRequest("Id no valido");
   }
 }
