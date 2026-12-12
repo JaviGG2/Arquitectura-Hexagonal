@@ -1,19 +1,19 @@
-import { User } from "../../../../../domain/value-objects/supplier";
-import { UserCreatedAt } from "../../../../../domain/value-objects/supplier-created-at";
-import { UserEmail } from "../../../../../domain/value-objects/supplier-email";
-import { UserId } from "../../../../../domain/value-objects/supplier-id";
-import { UserName } from "../../../../../domain/value-objects/supplier-name";
-import { UserPassword } from "../../../../../domain/value-objects/supplier-phone";
+import { Supplier } from "../../../../../domain/value-objects/supplier";
+import { SupplierCreatedAt } from "../../../../../domain/value-objects/supplier-created-at";
+import { SupplierEmail } from "../../../../../domain/value-objects/supplier-email";
+import { SupplierId } from "../../../../../domain/value-objects/supplier-id";
+import { SupplierName } from "../../../../../domain/value-objects/supplier-name";
+import { SupplierPhone } from "../../../../../domain/value-objects/supplier-phone";
 
-export class UserMapper {
-  static toDomain(data: { [key: string]: any }): User {
-    const { id, _id, username, email, password, createdAt } = data;
-    return new User(
-      new UserId(id || _id),
-      new UserName(username),
-      new UserEmail(email),
-      new UserPassword(password),
-      new UserCreatedAt(createdAt),
+export class SupplierMapper {
+  static toDomain(data: { [key: string]: any }): Supplier {
+    const { id, _id, suppliername, username, email, phone, createdAt } = data;
+    return new Supplier(
+      new SupplierId((id || _id).toString()),
+      new SupplierName(suppliername ?? username),
+      new SupplierEmail(email),
+      new SupplierPhone(Number(phone)),
+      new SupplierCreatedAt(new Date(createdAt)),
     );
   }
 }

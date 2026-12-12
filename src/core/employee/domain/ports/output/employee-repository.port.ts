@@ -1,4 +1,4 @@
-import { PaginationCommand } from "../../../../supplier/domain/commands/pagination.command";
+import { PaginationCommand } from "../../../../../common/domain/commands/pagination.command";
 import { CreateEmployeeCommand } from "../../commands/create-employee.command";
 import { UpdateEmployeeCommand } from "../../commands/update-employee.command";
 import { EmployeeEmail } from "../../value-objects/employee-email";

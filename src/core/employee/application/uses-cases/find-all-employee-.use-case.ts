@@ -30,8 +30,8 @@ export class FindAllEmployeesUseCase implements UseCase {
 
         if (!employees) throw ManagerError.notFound("Usuarios no existe");
 
-        return employees.map((employee) => {
-            const {salary, ...data} = employee.mapToPrimitive()
+        return users.map((user) => {
+            const {password, ...data} = user.mapToPrimitive()
             return data
         });
     }

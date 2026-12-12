@@ -1,60 +1,55 @@
-import { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
-import { CreateUserCommand } from "../../../../../domain/commands/create-supplier.command";
-import { UpdateUserCommand } from "../../../../../domain/commands/update-supplier.command";
-import { UserRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
-import { User } from "../../../../../domain/value-objects/supplier";
-import { UserEmail } from "../../../../../domain/value-objects/supplier-email";
-import { UserId } from "../../../../../domain/value-objects/supplier-id";
+import type { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
+import type { CreateSupplierCommand } from "../../../../../domain/commands/create-supplier.command";
+import type { UpdateSupplierCommand } from "../../../../../domain/commands/update-supplier.command";
+import type { SupplierRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
+import type { Supplier } from "../../../../../domain/value-objects/supplier";
+import type { SupplierEmail } from "../../../../../domain/value-objects/supplier-email";
+import type { SupplierId } from "../../../../../domain/value-objects/supplier-id";
 import { UserModel } from "./models/user.model";
-import { UserMapper } from "./user.mapper";
+import { SupplierMapper } from "./user.mapper";
 
-export class MongoUserRepository implements UserRepositoryPort {
-  async save(createUserCommand: CreateUserCommand): Promise<void> {
-    const { email, password, username } = createUserCommand;
+export class MongoUserRepository implements SupplierRepositoryPort {
+  async save(createSupplierCommand: CreateSupplierCommand): Promise<void> {
+    const { email, suppliername, phone, createdAt } = createSupplierCommand;
 
-    try {
-      const user = await UserModel.create({
-        username: username.value,
-        email: email.value,
-        password: password.value,
-      });
+    const supplier = await UserModel.create({
+      suppliername: suppliername.value,
+      email: email.value,
+      phone: phone.value,
+      createdAt: createdAt.value,
+    });
 
-      await user.save();
-    } catch (error) {
-      throw error;
-    }
+    await supplier.save();
   }
-  async update(updateUserCommand: UpdateUserCommand): Promise<void> {
-    throw new Error("Method not implemented.");
+
+  async update(updateSupplierCommand: UpdateSupplierCommand): Promise<void> {
+    const { id, email, suppliername, phone, createdAt } = updateSupplierCommand;
+    await UserModel.findByIdAndUpdate(id.value, {
+      suppliername: suppliername.value,
+      email: email.value,
+      phone: phone.value,
+      createdAt: createdAt.value,
+    });
   }
-  async delete(userId: UserId): Promise<void> {
-    throw new Error("Method not implemented.");
+
+  async delete(supplierId: SupplierId): Promise<void> {
+    await UserModel.findByIdAndDelete(supplierId.value);
   }
-  async findOneById(userId: UserId): Promise<User | null> {
-    try {
-      const user = await UserModel.findById(userId.value);
 
-      if (!user) return null;
-
-      return UserMapper.toDomain(user);
-    } catch (error) {
-      throw error;
-    }
+  async findOneById(supplierId: SupplierId): Promise<Supplier | null> {
+    const supplier = await UserModel.findById(supplierId.value);
+    if (!supplier) return null;
+    return SupplierMapper.toDomain(supplier);
   }
-  async findOneByEmail(userEmail: UserEmail): Promise<User | null> {
-    try {
-      const user = await UserModel.findOne({ email: userEmail.value });
 
-      if (!user) return null;
-
-      return UserMapper.toDomain(user);
-    } catch (error) {
-      throw error;
-    }
+  async findOneByEmail(supplierEmail: SupplierEmail): Promise<Supplier | null> {
+    const supplier = await UserModel.findOne({ email: supplierEmail.value });
+    if (!supplier) return null;
+    return SupplierMapper.toDomain(supplier);
   }
-  async findAll(paginationCommand: PaginationCommand): Promise<User[] | null> {
-    const users = await UserModel.find();
 
-    return users.map((user) => UserMapper.toDomain(user));
+  async findAll(_paginationCommand: PaginationCommand): Promise<Supplier[] | null> {
+    const suppliers = await UserModel.find();
+    return suppliers.map((supplier) => SupplierMapper.toDomain(supplier));
   }
 }
