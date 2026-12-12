@@ -1,23 +1,18 @@
-import { CreateUserCommand } from "../../commands/create-user.command";
-import { UpdateUserCommand } from "../../commands/update-user.command";
-import { UserId } from "../../value-objects/user-id";
-import { User } from '../../value-objects/user';
-import { UserEmail } from "../../value-objects/user-email";
-import { PaginationDto } from '../../../../common/application/dtos/requests/pagination.request';
-import { PaginationCommand } from "../../../../common/domain/commands/pagination.command";
+import type { CreateSupplierCommand } from "../../commands/create-supplier.command";
+import type { PaginationCommand } from "../../commands/pagination.command";
+import type { UpdateSupplierCommand } from "../../commands/update-supplier.command";
+import type { SupplierEmail } from "../../value-objects/supplier-email";
+import type { SupplierId } from "../../value-objects/supplier-id";
 
-
-
-
-export abstract class UserRepositoryPort {
-
-    abstract save( createUserCommand: CreateUserCommand ): Promise<void>;
-    abstract update( updateUserCommand: UpdateUserCommand ): Promise<void>;
-    abstract delete( userId: UserId ): Promise<void>;
-    abstract findOneById( userId: UserId ): Promise<User | null>;
-    abstract findOneByEmail( userEmail: UserEmail ): Promise<User | null>;
-    abstract findAll( paginationCommand: PaginationCommand ): Promise<User[] | null>;
-
+export abstract class SupplierRepositoryPort {
+  abstract save(createSupplierCommand: CreateSupplierCommand): Promise<void>;
+  abstract update(updateSupplierCommand: UpdateSupplierCommand): Promise<void>;
+  abstract delete(supplierId: SupplierId): Promise<void>;
+  abstract findOneById(supplierId: SupplierId): Promise<SupplierId | null>;
+  abstract findOneByEmail(
+    supplierEmail: SupplierEmail,
+  ): Promise<SupplierId | null>;
+  abstract findAll(
+    paginationCommand: PaginationCommand,
+  ): Promise<SupplierId[] | null>;
 }
-
-
