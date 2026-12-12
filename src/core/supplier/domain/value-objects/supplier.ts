@@ -35,4 +35,3 @@ export class Supplier {
     };
   }
 }
-export { SupplierPhone };
