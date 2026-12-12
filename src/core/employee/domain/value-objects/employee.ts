@@ -8,7 +8,7 @@ import { EmployeeSalary } from "./employee-salary";
 export class Employee {
 
     public id: EmployeeId;
-    public username: EmployeeName;
+    public employeename: EmployeeName;
     public email: EmployeeEmail;
     public salary: EmployeeSalary;
     public createdAt: EmployeeCreatedAt;
@@ -16,14 +16,14 @@ export class Employee {
 
     constructor(
         id: EmployeeId,
-        username: EmployeeName,
+        employeename: EmployeeName,
         email: EmployeeEmail,
         salary: EmployeeSalary,
         position: EmployeePosition,
         createdAt: EmployeeCreatedAt,
     ) {
         this.id = id;
-        this.username = username;
+        this.employeename = employeename;
         this.email = email;
         this.salary = salary;
         this.position = position;
@@ -33,7 +33,7 @@ export class Employee {
     public mapToPrimitive() {
         return {
             id: this.id.value,
-            username: this.username.value,
+            employeename: this.employeename.value,
             email: this.email.value,
             salary: this.salary.value,
             position: this.position.value,
