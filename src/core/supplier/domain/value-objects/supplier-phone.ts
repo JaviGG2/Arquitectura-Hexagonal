@@ -10,7 +10,5 @@ export class SupplierPhone {
 
   private validate() {
     if (!this.value) throw ManagerError.badRequest("telefono es requirida");
-    if (!/^\d+$/.test(this.value))
-      throw ManagerError.badRequest("telefono solo puede contener numeros");
   }
 }

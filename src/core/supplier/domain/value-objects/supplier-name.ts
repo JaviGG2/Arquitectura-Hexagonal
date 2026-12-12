@@ -9,8 +9,8 @@ export class SupplierName {
   }
 
   private validate() {
-    if (!this.value) throw ManagerError.badRequest("suppliername es requirido");
-    if (this.value.length < 3)
-      throw ManagerError.badRequest("suppliername es muy corto");
+    if (!this.value) throw ManagerError.badRequest("Nombre es requerido");
+    if (this.value.length < 2)
+      throw ManagerError.badRequest("Nombre es muy corto");
   }
 }
