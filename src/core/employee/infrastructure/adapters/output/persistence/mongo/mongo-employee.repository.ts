@@ -1,61 +1,62 @@
 import { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
-import { CreateUserCommand } from "../../../../../domain/commands/create-user.command";
-import { UpdateUserCommand } from "../../../../../domain/commands/update-employee.command";
-import { UserRepositoryPort } from "../../../../../domain/ports/output/employee-repository.port";
-import { User } from "../../../../../domain/value-objects/employee";
-import { UserEmail } from "../../../../../domain/value-objects/employee-email";
-import { UserId } from "../../../../../domain/value-objects/employee-id";
-import { UserModel } from "./models/employee.model";
-import { UserMapper } from "./user.mapper";
+import { ManagerError } from "../../../../../../../common/domain/errors/manager.error";
+import { CreateEmployeeCommand } from "../../../../../domain/commands/create-employee.command";
+import { UpdateEmployeeCommand } from "../../../../../domain/commands/update-employee.command";
+import { EmployeeRepositoryPort } from "../../../../../domain/ports/output/employee-repository.port";
+import { Employee } from "../../../../../domain/value-objects/employee";
+import { EmployeeEmail } from "../../../../../domain/value-objects/employee-email";
+import { EmployeeId } from "../../../../../domain/value-objects/employee-id";
+import { EmployeeModel } from "./models/employee.model";
+import { EmployeeMapper } from "./employee.mapper";
 
-export class MongoUserRepository implements UserRepositoryPort {
-    
-    async save(createUserCommand: CreateUserCommand): Promise<void> {
-        const { email, password, username } = createUserCommand;
+export class MongoEmployeeRepository implements EmployeeRepositoryPort {
+  async save(command: CreateEmployeeCommand): Promise<void> {
+    await EmployeeModel.create({
+      employeename: command.employeename.value,
+      email: command.email.value,
+      position: command.position.value,
+      salary: command.salary.value,
+      createdAt: command.createdAt.value,
+    });
+  }
 
-        try {
-            const user = await UserModel.create({ 
-                username: username.value,
-                email: email.value,
-                password: password.value,
-            });
-    
-            await user.save();
-        } catch (error) {
-            throw error;
-        }
-    }
-    async update(updateUserCommand: UpdateUserCommand): Promise<void> {
-        throw new Error("Method not implemented.");
-    }
-    async delete(userId: UserId): Promise<void> {
-        throw new Error("Method not implemented.");
-    }
-    async findOneById(userId: UserId): Promise<User | null> {
-        try {
-            const user = await UserModel.findById(userId.value);
-            
-            if( !user )return null;
+  async update(command: UpdateEmployeeCommand): Promise<void> {
+    const employee = await EmployeeModel.findByIdAndUpdate(
+      command.id.value,
+      {
+        employeename: command.username.value,
+        email: command.email.value,
+        position: command.position.value,
+        salary: command.salary.value,
+        createdAt: command.createdAt.value,
+      },
+      { new: true, runValidators: true },
+    );
+    if (!employee) throw ManagerError.notFound("Empleado no existe");
+  }
 
-            return UserMapper.toDomain(user);
-        } catch (error) {
-            throw error;
-        }
-    }
-    async findOneByEmail(userEmail: UserEmail): Promise<User | null> {
-        try {
-            const user = await UserModel.findOne({email: userEmail.value});
-            
-            if( !user ) return null;
+  async delete(employeeId: EmployeeId): Promise<void> {
+    const employee = await EmployeeModel.findByIdAndDelete(employeeId.value);
+    if (!employee) throw ManagerError.notFound("Empleado no existe");
+  }
 
-            return UserMapper.toDomain(user);
-        } catch (error) {
-            throw error;
-        }
-    }
-    async findAll(paginationCommand: PaginationCommand): Promise<User[] | null> {
-        const users = await UserModel.find();
+  async findOneById(employeeId: EmployeeId): Promise<Employee | null> {
+    const employee = await EmployeeModel.findById(employeeId.value);
+    return employee ? EmployeeMapper.toDomain(employee) : null;
+  }
 
-        return  users.map((user)=>UserMapper.toDomain(user));
-    }
+  async findOneByEmail(employeeEmail: EmployeeEmail): Promise<Employee | null> {
+    const employee = await EmployeeModel.findOne({ email: employeeEmail.value });
+    return employee ? EmployeeMapper.toDomain(employee) : null;
+  }
+
+  async findAll(paginationCommand: PaginationCommand): Promise<Employee[]> {
+    const page = Number(paginationCommand.page.value);
+    const limit = Number(paginationCommand.limit.value);
+    const employees = await EmployeeModel.find()
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    return employees.map((employee) => EmployeeMapper.toDomain(employee));
+  }
 }

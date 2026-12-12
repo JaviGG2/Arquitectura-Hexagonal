@@ -16,10 +16,10 @@ export class InMemoryEmployeeRepository implements EmployeeRepositoryPort {
     private employees: Employee[] = [
         new Employee(
             new EmployeeId("111111"),
-            new EmployeeName("ing-reyes"),
-            new EmployeeEmail("reyes@google.com"),
+            new EmployeeName("empleado-demo"),
+            new EmployeeEmail("empleado@google.com"),
             new EmployeeSalary(100000),
-            new EmployeePosition("Developer"),
+            new EmployeePosition("Administrador"),
             new EmployeeCreatedAt(new Date()),
         )
     ]
