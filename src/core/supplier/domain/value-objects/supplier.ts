@@ -1,5 +1,5 @@
 import { SupplierCreatedAt } from "./supplier-created-at";
-import { type SupplierEmail } from "./supplier-email";
+import { SupplierEmail } from "./supplier-email";
 import { SupplierId } from "./supplier-id";
 import { SupplierName } from "./supplier-name";
 import { SupplierPhone } from "./supplier-phone";
