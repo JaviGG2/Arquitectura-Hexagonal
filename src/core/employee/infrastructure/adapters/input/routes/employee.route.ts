@@ -10,7 +10,7 @@ export class EmployeeRoute {
         const router = Router();
 
         router.post("/", this.employeeController.create);
-        router.put("/", this.employeeController.update);
+        router.put("/:id", this.employeeController.update);
         router.delete("/:id", this.employeeController.delete);
         router.get("/:id", this.employeeController.findOneById);
         router.get("/:email", this.employeeController.findOneByEmail);
