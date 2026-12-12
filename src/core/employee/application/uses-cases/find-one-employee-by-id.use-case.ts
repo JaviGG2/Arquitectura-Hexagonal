@@ -8,7 +8,7 @@ interface UseCase {
     execute(employeeId: string): Promise<EmployeeResponse | null>
 }
 
-export class FinOneEmployeeByIdUseCase implements UseCase {
+export class FindOneEmployeeByIdUseCase implements UseCase {
 
     constructor(
         private readonly employeeRepositoryPort: EmployeeRepositoryPort
