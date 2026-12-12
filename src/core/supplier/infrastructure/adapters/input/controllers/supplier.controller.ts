@@ -22,7 +22,9 @@ export class SupplierController {
   ) {}
 
   create = (req: Request, res: Response) => {
-    const [error, createSupplierRequest] = CreateSupplierRequest.validate(req.body);
+    const [error, createSupplierRequest] = CreateSupplierRequest.validate(
+      req.body,
+    );
     if (error) {
       res.status(400).json({ error, status: 400 });
       return;

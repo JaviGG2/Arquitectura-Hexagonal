@@ -1,4 +1,4 @@
-import type { SupplierRepositoryPort } from "../../domain/ports/output/user-repository.port";
+import type { SupplierRepositoryPort } from "../../domain/ports/output/supplier-repository.port";
 import { SupplierId } from "../../domain/value-objects/supplier-id";
 
 interface UseCase {
