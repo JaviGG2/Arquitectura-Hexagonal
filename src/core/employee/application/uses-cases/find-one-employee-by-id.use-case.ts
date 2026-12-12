@@ -17,7 +17,7 @@ export class FindOneEmployeeByIdUseCase implements UseCase {
     async execute(employeeId: string): Promise<EmployeeResponse | null> {
         const employee = await this.employeeRepositoryPort.findOneById(new EmployeeId(employeeId));
 
-        if (!employee) throw ManagerError.notFound("Usuario no existe")
+        if (!employee) throw ManagerError.notFound("Empleado no existe")
 
         const { id, employeename, email, createdAt, salary, position } = employee.mapToPrimitive();
 

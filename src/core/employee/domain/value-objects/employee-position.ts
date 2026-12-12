@@ -11,7 +11,7 @@ export class EmployeePosition {
     }
 
     private validate(){
-        if( !this.value ) throw ManagerError.badRequest("Contraseña es requirida");
-        if( this.value.length < 6 ) throw ManagerError.badRequest("Contraseña es muy corta");
+        if(!this.value ) throw ManagerError.badRequest("Contraseña es requirida");
+        if(this.value.length < 6 ) throw ManagerError.badRequest("Contraseña es muy corta");
     }
 }

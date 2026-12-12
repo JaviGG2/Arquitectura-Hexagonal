@@ -30,7 +30,7 @@ export class FindAllEmployeesUseCase implements UseCase {
 
         const employees = await this.employeeRepositoryPort.findAll(command);
 
-        if (!employees) throw ManagerError.notFound("Usuarios no existe");
+        if (!employees) throw ManagerError.notFound("Empleados no existe");
 
         return employees.map((employee) => {
             const { id, employeename, email, position, salary, createdAt } =

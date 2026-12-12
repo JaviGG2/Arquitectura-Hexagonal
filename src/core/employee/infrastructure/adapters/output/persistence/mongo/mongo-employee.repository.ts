@@ -5,7 +5,7 @@ import { UserRepositoryPort } from "../../../../../domain/ports/output/employee-
 import { User } from "../../../../../domain/value-objects/employee";
 import { UserEmail } from "../../../../../domain/value-objects/employee-email";
 import { UserId } from "../../../../../domain/value-objects/employee-id";
-import { UserModel } from "./models/user.model";
+import { UserModel } from "./models/employee.model";
 import { UserMapper } from "./user.mapper";
 
 export class MongoUserRepository implements UserRepositoryPort {
