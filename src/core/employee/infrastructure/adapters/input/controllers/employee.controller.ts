@@ -5,7 +5,7 @@ import { UpdateEmployeeRequest } from "../../../../application/dtos/requests/upd
 import { UpdateEmployeeUseCase } from "../../../../application/uses-cases/update-employee.use-case"
 import { DeleteEmployeeUseCase } from "../../../../application/uses-cases/delete-user.use-case"
 import { FindOneEmployeeByIdUseCase } from "../../../../application/uses-cases/find-one-employee-by-id.use-case"
-import { FindAllEmployeesUseCase } from "../../../../application/uses-cases/find-all-employee-.use-case"
+import { FindAllEmployeesUseCase } from "../../../../application/uses-cases/find-all-employee-use-case"
 import { FindOneEmployeeByEmailUseCase } from "../../../../application/uses-cases/find-one-employee-by-email.use-case"
 import { HttpErrorHandler } from "../../../../../../common/infrastructure/adapters/input/handlers/http-error.handler"
 import { PaginationRequest } from "../../../../../../common/application/dtos/requests/pagination.request"

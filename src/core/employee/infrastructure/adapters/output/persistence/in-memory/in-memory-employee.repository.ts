@@ -27,18 +27,30 @@ export class InMemoryEmployeeRepository implements EmployeeRepositoryPort {
     async save(createEmployeeCommand: CreateEmployeeCommand): Promise<void> {
         const { employeename, email, position, createdAt, salary } = createEmployeeCommand;
         const employee = new Employee(
-            new EmployeeId((this.employees.length + 1).toString()),
-            employeename,
-            email,
-            salary,
-            position,
-            createdAt,
+            new EmployeeId((this.employees.length + 1).toString().padStart(6, "0")),
+            new EmployeeName(employeename.value),
+            new EmployeeEmail(email.value),
+            new EmployeeSalary(salary.value),
+            new EmployeePosition(position.value),
+            new EmployeeCreatedAt(createdAt.value),
         );
 
         this.employees.push(employee);
     }
-    update(updateEmployeeCommand: UpdateEmployeeCommand): Promise<void> {
-        throw new Error('Method not implemented.');
+    async update(updateEmployeeCommand: UpdateEmployeeCommand): Promise<void> {
+        const { id, username, email, position, createdAt, salary } = updateEmployeeCommand;
+        this.employees = this.employees.map((employee) =>
+            employee.id.value === id.value
+                ? new Employee(
+                    new EmployeeId(id.value),
+                    new EmployeeName(username.value),
+                    new EmployeeEmail(email.value),
+                    new EmployeeSalary(salary.value),
+                    new EmployeePosition(position.value),
+                    new EmployeeCreatedAt(createdAt.value),
+                )
+                : employee,
+        );
     }
     async delete(employeeId: EmployeeId): Promise<void> {
         this.employees = this.employees.filter((employee) => employee.id.value !== employeeId.value);
@@ -49,7 +61,7 @@ export class InMemoryEmployeeRepository implements EmployeeRepositoryPort {
     async findOneByEmail(employeeEmail: EmployeeEmail): Promise<Employee | null> {
         return this.employees.find((employee) => employee.email.value === employeeEmail.value) ?? null;
     }
-    async findAll(paginationCommand: PaginationCommand): Promise<Employee[] | null> {
+    async findAll(_paginationCommand: PaginationCommand): Promise<Employee[] | null> {
         return this.employees;
     }
 }

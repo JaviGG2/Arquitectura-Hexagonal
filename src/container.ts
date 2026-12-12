@@ -9,7 +9,7 @@ import { AuthController } from "./core/auth/infrastructure/adapters/input/contro
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 import { CreateEmployeeUseCase } from "./core/employee/application/uses-cases/create-employee.use-case";
 import { DeleteEmployeeUseCase } from "./core/employee/application/uses-cases/delete-user.use-case";
-import { FindAllEmployeesUseCase } from "./core/employee/application/uses-cases/find-all-employee-.use-case";
+import { FindAllEmployeesUseCase } from "./core/employee/application/uses-cases/find-all-employee-use-case";
 import { FindOneEmployeeByEmailUseCase } from "./core/employee/application/uses-cases/find-one-employee-by-email.use-case";
 import { FindOneEmployeeByIdUseCase } from "./core/employee/application/uses-cases/find-one-employee-by-id.use-case";
 import { UpdateEmployeeUseCase } from "./core/employee/application/uses-cases/update-employee.use-case";
