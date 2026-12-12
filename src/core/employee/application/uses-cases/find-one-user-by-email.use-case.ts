@@ -1,7 +1,7 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
 import { UserEmail } from "../../domain/value-objects/employee-email";
-import { UserResponse } from "../dtos/responses/user.response";
+import { UserResponse } from "../dtos/responses/employee.response";
 
 
 interface UseCase {

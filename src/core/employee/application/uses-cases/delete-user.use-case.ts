@@ -1,18 +1,18 @@
-import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
-import { UserId } from "../../domain/value-objects/employee-id";
+import { EmployeeRepositoryPort } from "../../domain/ports/output/employee-repository.port";
+import { EmployeeId } from "../../domain/value-objects/employee-id";
 
 
 interface UseCase {
-    execute(  userId: string  ): Promise<void>
+    execute(  employeeId: string  ): Promise<void>
 }
 
-export class DeleteUserUseCase implements UseCase {
+export class DeleteEmployeeUseCase implements UseCase {
     
     constructor(
-        private readonly userRepositoryPort: UserRepositoryPort
+        private readonly employeeRepositoryPort: EmployeeRepositoryPort
     ){}
 
-    async execute(userId: string): Promise<void> {
-        return this.userRepositoryPort.delete( new UserId(userId) )
+    async execute(employeeId: string): Promise<void> {
+        return this.employeeRepositoryPort.delete( new EmployeeId(employeeId) )
     }
 }

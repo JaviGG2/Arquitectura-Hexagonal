@@ -8,7 +8,7 @@ import { EmployeeSalary } from "../value-objects/employee-salary";
 export class CreateEmployeeCommand {
 
     constructor(
-        public username: EmployeeName,
+        public employeename: EmployeeName,
         public email: EmployeeEmail,
         public position: EmployeePosition,
         public createdAt: EmployeeCreatedAt,
