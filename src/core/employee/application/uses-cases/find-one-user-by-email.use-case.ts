@@ -1,6 +1,6 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
-import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
-import { UserEmail } from "../../domain/value-objects/user-email";
+import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
+import { UserEmail } from "../../domain/value-objects/employee-email";
 import { UserResponse } from "../dtos/responses/user.response";
 
 

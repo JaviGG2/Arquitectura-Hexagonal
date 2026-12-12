@@ -1,5 +1,5 @@
-import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
-import { UserId } from "../../domain/value-objects/user-id";
+import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
+import { UserId } from "../../domain/value-objects/employee-id";
 
 
 interface UseCase {

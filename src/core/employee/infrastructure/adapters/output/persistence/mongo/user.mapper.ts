@@ -1,9 +1,9 @@
-import { User } from "../../../../../domain/value-objects/user";
-import { UserCreatedAt } from "../../../../../domain/value-objects/user-created-at";
-import { UserEmail } from "../../../../../domain/value-objects/user-email";
-import { UserId } from "../../../../../domain/value-objects/user-id";
-import { UserPassword } from "../../../../../domain/value-objects/user-password";
-import { UserName } from "../../../../../domain/value-objects/username";
+import { User } from "../../../../../domain/value-objects/employee";
+import { UserCreatedAt } from "../../../../../domain/value-objects/employee-create-at";
+import { UserEmail } from "../../../../../domain/value-objects/employee-email";
+import { UserId } from "../../../../../domain/value-objects/employee-id";
+import { UserPassword } from "../../../../../domain/value-objects/employee-position";
+import { UserName } from "../../../../../domain/value-objects/employee-name";
 
 export class UserMapper {
 

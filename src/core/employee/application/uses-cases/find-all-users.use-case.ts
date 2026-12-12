@@ -4,7 +4,7 @@ import { PaginationCommand } from "../../../../common/domain/commands/pagination
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 import { PaginationLimit } from "../../../../common/domain/value-objects/pagination-limit";
 import { PaginationPage } from "../../../../common/domain/value-objects/pagination-page";
-import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
+import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
 import { UserResponse } from "../dtos/responses/user.response";
 
 

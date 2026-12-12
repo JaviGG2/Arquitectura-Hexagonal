@@ -1,10 +1,10 @@
-import { UpdateUserCommand } from "../../domain/commands/update-user.command";
-import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
-import { UserCreatedAt } from "../../domain/value-objects/user-created-at";
-import { UserEmail } from "../../domain/value-objects/user-email";
-import { UserId } from "../../domain/value-objects/user-id";
-import { UserPassword } from "../../domain/value-objects/user-password";
-import { UserName } from "../../domain/value-objects/username";
+import { UpdateUserCommand } from "../../domain/commands/update-employee.command";
+import { UserRepositoryPort } from "../../domain/ports/output/employee-repository.port";
+import { UserCreatedAt } from "../../domain/value-objects/employee-create-at";
+import { UserEmail } from "../../domain/value-objects/employee-email";
+import { UserId } from "../../domain/value-objects/employee-id";
+import { UserPassword } from "../../domain/value-objects/employee-position";
+import { UserName } from "../../domain/value-objects/employee-name";
 import { UpdateUserRequest } from '../dtos/requests/update-user.request';
 
 

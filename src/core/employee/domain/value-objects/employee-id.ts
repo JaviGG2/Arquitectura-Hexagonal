@@ -1,6 +1,6 @@
 import { ManagerError } from "../../../../common/domain/errors/manager.error";
 
-export class UserId {
+export class EmployeeId {
     public value: string;
 
     constructor(

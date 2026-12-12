@@ -1,10 +1,10 @@
 import { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
 import { CreateUserCommand } from "../../../../../domain/commands/create-user.command";
-import { UpdateUserCommand } from "../../../../../domain/commands/update-user.command";
-import { UserRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
-import { User } from "../../../../../domain/value-objects/user";
-import { UserEmail } from "../../../../../domain/value-objects/user-email";
-import { UserId } from "../../../../../domain/value-objects/user-id";
+import { UpdateUserCommand } from "../../../../../domain/commands/update-employee.command";
+import { UserRepositoryPort } from "../../../../../domain/ports/output/employee-repository.port";
+import { User } from "../../../../../domain/value-objects/employee";
+import { UserEmail } from "../../../../../domain/value-objects/employee-email";
+import { UserId } from "../../../../../domain/value-objects/employee-id";
 import { UserModel } from "./models/user.model";
 import { UserMapper } from "./user.mapper";
 
