@@ -19,12 +19,22 @@ import { AuthController } from "./core/auth/infrastructure/adapters/input/contro
 import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user.route";
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 import { envConfig } from "./common/infrastructure/config/env.config";
+import { InMemoryEmployeeRepository } from "./core/employee/infrastructure/adapters/output/persistence/in-memory/in-memory-employee.repository";
+import { CreateEmployeeUseCase } from "./core/employee/application/uses-cases/create-employee.use-case";
+import { UpdateEmployeeUseCase } from "./core/employee/application/uses-cases/update-employee.use-case";
+import { DeleteEmployeeUseCase } from "./core/employee/application/uses-cases/delete-user.use-case";
+import { FindOneEmployeeByIdUseCase } from "./core/employee/application/uses-cases/find-one-employee-by-id.use-case";
+import { FindOneEmployeeByEmailUseCase } from "./core/employee/application/uses-cases/find-one-employee-by-email.use-case";
+import { FindAllEmployeesUseCase } from "./core/employee/application/uses-cases/find-all-employee-.use-case";
+import { EmployeeController } from "./core/employee/infrastructure/adapters/input/controllers/employee.controller";
+import { EmployeeRoute } from "./core/employee/infrastructure/adapters/input/routes/employee.route";
 
 
 const httpErrorHandler = new HttpErrorHandler();
 
 const inMemoryUserRepository = new InMemoryUserRepository()
 const mongoUserRepository = new MongoUserRepository()
+const inMemoryEmployeeRepository = new InMemoryEmployeeRepository();
 
 const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(envConfig.saltRound);
 const jwtGenerateAdapter = new JwtGenerateAdapter(envConfig.jwtSecret);
@@ -36,6 +46,14 @@ const deleteUserUseCase = new DeleteUserUseCase(mongoUserRepository);
 const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
 const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserRepository);
 const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
+
+//* Use Case (Employee)
+const createEmployeeUseCase = new CreateEmployeeUseCase(inMemoryEmployeeRepository);
+const updateEmployeeUseCase = new UpdateEmployeeUseCase(inMemoryEmployeeRepository);
+const deleteEmployeeUseCase = new DeleteEmployeeUseCase(inMemoryEmployeeRepository);
+const findOneEmployeeByIdUseCase = new FindOneEmployeeByIdUseCase(inMemoryEmployeeRepository);
+const findOneEmployeeByEmailUseCase = new FindOneEmployeeByEmailUseCase(inMemoryEmployeeRepository);
+const findAllEmployeesUseCase = new FindAllEmployeesUseCase(inMemoryEmployeeRepository);
 
 //* Use Case (Auth)
 const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptPasswordHasherAdapter, jwtGenerateAdapter)
@@ -62,10 +80,23 @@ const authController = new AuthController(
 //* Routes (User)
 const userRoute = new UserRoute(userController);
 
+//* Controllers (Employee)
+const employeeController = new EmployeeController(
+    createEmployeeUseCase,
+    updateEmployeeUseCase,
+    deleteEmployeeUseCase,
+    findOneEmployeeByIdUseCase,
+    findOneEmployeeByEmailUseCase,
+    findAllEmployeesUseCase,
+    httpErrorHandler
+);
+//* Routes (Employee)
+const employeeRoute = new EmployeeRoute(employeeController);
+
 //* Routes (Auth)
 const authRoute = new AuthRoute(authController);
 
-const factory = new FactoryRoute(userRoute, authRoute);
+const factory = new FactoryRoute(userRoute, authRoute, employeeRoute);
 
 export const mongoConfig = new MongoConfig({
     uri: envConfig.mongoUri,
